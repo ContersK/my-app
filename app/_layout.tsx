@@ -10,12 +10,12 @@ import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 import "react-native-reanimated";
 
-import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import {
-  queryClient,
   asyncStoragePersister,
   PERSIST_MAX_AGE,
+  queryClient,
 } from "@/lib/query-client";
+import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 
 import { useColorScheme } from "@/components/useColorScheme";
 
@@ -71,6 +71,14 @@ function RootLayoutNav() {
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="modal" options={{ presentation: "modal" }} />
+          <Stack.Screen
+            name="product/form"
+            options={{
+              title: "Produto",
+              presentation: "modal",
+              headerTitleStyle: { fontWeight: "700" },
+            }}
+          />
         </Stack>
       </ThemeProvider>
     </PersistQueryClientProvider>

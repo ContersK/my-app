@@ -72,3 +72,38 @@ CREATE POLICY "Leitura Pública Products"   ON products        FOR SELECT USING 
 -- Num projeto real, troque para: USING (auth.uid() = 'SEU_ADMIN_UUID')
 CREATE POLICY "Update Settings" ON global_settings FOR UPDATE
   USING (true) WITH CHECK (true);
+
+-- ============================================
+-- CRUD Policies (INSERT, UPDATE, DELETE para products e categories)
+-- ⚠️ Público para dev — em prod troque para auth.uid() = 'ADMIN_UUID'
+-- ============================================
+CREATE POLICY "Insert Products" ON products FOR INSERT WITH CHECK (true);
+CREATE POLICY "Update Products" ON products FOR UPDATE USING (true) WITH CHECK (true);
+CREATE POLICY "Delete Products" ON products FOR DELETE USING (true);
+
+CREATE POLICY "Insert Categories" ON categories FOR INSERT WITH CHECK (true);
+CREATE POLICY "Update Categories" ON categories FOR UPDATE USING (true) WITH CHECK (true);
+CREATE POLICY "Delete Categories" ON categories FOR DELETE USING (true);
+
+-- ============================================
+-- 5. Storage Bucket para imagens de produtos
+-- ============================================
+-- Execute no SQL Editor do Supabase:
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('product-images', 'product-images', true)
+ON CONFLICT (id) DO NOTHING;
+
+-- Política: qualquer um pode fazer upload (dev)
+CREATE POLICY "Public Upload" ON storage.objects
+  FOR INSERT WITH CHECK (bucket_id = 'product-images');
+
+-- Política: qualquer um pode ler
+CREATE POLICY "Public Read" ON storage.objects
+  FOR SELECT USING (bucket_id = 'product-images');
+
+-- Política: qualquer um pode atualizar/deletar (dev)
+CREATE POLICY "Public Update" ON storage.objects
+  FOR UPDATE USING (bucket_id = 'product-images') WITH CHECK (bucket_id = 'product-images');
+
+CREATE POLICY "Public Delete" ON storage.objects
+  FOR DELETE USING (bucket_id = 'product-images');

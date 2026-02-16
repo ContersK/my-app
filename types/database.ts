@@ -50,6 +50,17 @@ export interface PriceBreakdown {
   final_price_brl: number;
 }
 
+/** Dados do formulário de produto (criação/edição) */
+export interface ProductFormData {
+  name: string;
+  category_id: string | null;
+  /** Nome da nova categoria (se o usuário digitar uma nova) */
+  new_category_name?: string;
+  base_price_usd: number;
+  image_url: string | null;
+  in_stock: boolean;
+}
+
 /** Schema tipado para o Supabase */
 export interface Database {
   public: {
